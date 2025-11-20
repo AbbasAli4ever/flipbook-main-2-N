@@ -37,6 +37,11 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
+  // Let non-GET and range requests pass through untouched
+  if (request.method !== 'GET' || request.headers.has('range')) {
+    return;
+  }
+
   // Cache-first strategy for images
   if (url.pathname.match(/\.(jpg|jpeg|png|gif|webp|svg)$/i)) {
     event.respondWith(
@@ -50,7 +55,7 @@ self.addEventListener('fetch', (event) => {
           // Fetch from network and cache it
           return fetch(request).then((networkResponse) => {
             // Clone the response as it can only be consumed once
-            if (networkResponse.ok) {
+            if (networkResponse.ok && networkResponse.status !== 206) {
               cache.put(request, networkResponse.clone());
             }
             return networkResponse;
@@ -70,7 +75,7 @@ self.addEventListener('fetch', (event) => {
       fetch(request)
         .then((networkResponse) => {
           // Cache successful responses
-          if (networkResponse.ok) {
+          if (networkResponse.ok && networkResponse.status !== 206) {
             return caches.open(CACHE_NAME).then((cache) => {
               cache.put(request, networkResponse.clone());
               return networkResponse;
