@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom backward flip animation */
+.backward-flip {
+  animation: backwardFlipAnimation 0.5s ease-in;
+}
+
+@keyframes backwardFlipAnimation {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* You can customize the backward animation further here */
+/* Example: Add a different shadow effect, opacity change, or transform */

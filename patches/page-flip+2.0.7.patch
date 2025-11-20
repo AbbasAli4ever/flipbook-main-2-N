@@ -1,0 +1,23 @@
+diff --git a/node_modules/page-flip/src/Flip/Flip.ts b/node_modules/page-flip/src/Flip/Flip.ts
+index d918d65..6076486 100644
+--- a/node_modules/page-flip/src/Flip/Flip.ts
++++ b/node_modules/page-flip/src/Flip/Flip.ts
+@@ -383,16 +383,8 @@ export class Flip {
+     }
+ 
+     private getDirectionByPoint(touchPos: Point): FlipDirection {
+-        const rect = this.getBoundsRect();
+-
+-        if (this.render.getOrientation() === Orientation.PORTRAIT) {
+-            if (touchPos.x - rect.pageWidth <= rect.width / 5) {
+-                return FlipDirection.BACK;
+-            }
+-        } else if (touchPos.x < rect.width / 2) {
+-            return FlipDirection.BACK;
+-        }
+-
++        // Make all 4 corners flip the same way as right corners (always forward)
++        // This ignores the left side touch detection and makes all corners behave identically
+         return FlipDirection.FORWARD;
+     }
+ 
